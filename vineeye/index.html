@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>VineEye | Guilherme Gomes</title>
+<meta name="description" content="VineEye, a low-cost stereo vision sensor for vineyard robotics. Final report, source code, grape model and enclosure files.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F3F5F8;--surface:#FFFFFF;--ink:#16212F;--ink-2:#4B5868;--ink-3:#7A8594;--line:#D6DDE5;--blue:#1B5EAB;--blue-deep:#123F74;--blue-soft:#E4EDF8;--wide:122%}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--blue);text-underline-offset:3px}
+a:hover{color:var(--blue-deep)}
+h1,h2,h3{font-stretch:var(--wide);margin:0;line-height:1.15}
+p{margin:0 0 1em}
+.wrap{max-width:1040px;margin:0 auto;padding:0 32px}
+.nav{position:sticky;top:0;z-index:5;background:rgba(243,245,248,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-weight:700;font-stretch:var(--wide);color:var(--ink);text-decoration:none;font-size:16px}
+.nav a.back{color:var(--ink-2);text-decoration:none;font-size:15px}
+.hero{padding:72px 0 56px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:14px;color:var(--ink-3);letter-spacing:.04em;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-size:clamp(40px,6vw,64px);font-weight:750;letter-spacing:-.02em;margin-bottom:18px}
+.lead{font-size:20px;max-width:60ch;color:var(--ink-2);margin-bottom:28px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;padding:12px 20px;border-radius:7px;font-size:16px;font-weight:600;text-decoration:none;border:1px solid transparent}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-deep);color:#fff}
+.btn-quiet{border-color:var(--line);color:var(--ink);background:var(--surface)}
+.btn-quiet:hover{border-color:var(--blue);color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.stat b{display:block;font-size:28px;font-stretch:var(--wide);font-weight:700}
+.stat span{font-size:14px;color:var(--ink-2)}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:28px;margin-bottom:20px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+figure{margin:0}
+figure img{border-radius:10px;border:1px solid var(--line);background:var(--surface)}
+figcaption{font-size:14px;color:var(--ink-3);margin-top:8px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--blue-soft);font-weight:600}
+th.n,td.n{text-align:right;white-space:nowrap}
+tr.total td{font-weight:700}
+.files td:first-child{white-space:nowrap}
+code{font-size:14px;background:var(--blue-soft);padding:1px 5px;border-radius:4px}
+.note{font-size:15px;color:var(--ink-2)}
+footer{padding:40px 0;font-size:14px;color:var(--ink-3)}
+@media (max-width:760px){.wrap{padding:0 16px}.cols{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.hero{padding:48px 0 40px}.files td:first-child{white-space:normal;word-break:break-all}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap"><a class="brand" href="../">Guilherme Gomes</a><a class="back" href="../#work">Portfolio</a></div></nav>
+
+<header class="hero"><div class="wrap">
+<p class="eyebrow">Final-year project, Polytechnic University of Bragança, 2026</p>
+<h1>VineEye</h1>
+<p class="lead">A low-cost stereo vision sensor for vineyard robotics. Two ESP32-CAM cameras and two YOLOv12-nano models detect objects and grape clusters and measure their distance live, for about a third of the price of a commercial depth camera.</p>
+<div class="actions">
+<a class="btn btn-primary" href="VineEye_Final_Report_Gomes_2026.pdf">Final report (PDF)</a>
+<a class="btn btn-quiet" href="#files">Code, model and CAD</a>
+</div>
+<div class="stats">
+<div class="stat"><b>8.08 cm</b><span>mean absolute error, 35 to 75 cm</span></div>
+<div class="stat"><b>52 to 68 €</b><span>bill of materials</span></div>
+<div class="stat"><b>120 €</b><span>estimated retail price</span></div>
+<div class="stat"><b>15 cm</b><span>baseline between cameras</span></div>
+</div>
+</div></header>
+
+<section><div class="wrap cols">
+<div>
+<h2>How it works</h2>
+<p>Each ESP32-CAM streams MJPEG at 800 by 600 pixels over Wi-Fi to a laptop. There, one YOLOv12-nano model trained on COCO finds everyday objects and a second one, trained on grape clusters, finds the grapes. The Hungarian algorithm pairs the detections of the left and right views, and the horizontal disparity between each pair gives the distance.</p>
+<p>Calibration needs only a tape measure: the user places an object at two known distances and the system fits the model from those two points. A stability filter waits for the object to stay still before it accepts a calibration point.</p>
+<p class="note">The requirements were defined with the Associação de Viticultores do Concelho de Palmela (AVIPE).</p>
+</div>
+<figure><img src="img/architecture.jpg" alt="VineEye architecture: two ESP32-CAM modules stream to a laptop that runs acquisition, detection, matching and distance estimation" loading="lazy"><figcaption>System architecture.</figcaption></figure>
+</div></section>
+
+<section><div class="wrap">
+<h2>Prototype</h2>
+<div class="cols">
+<figure><img src="img/enclosure.jpg" alt="3D-printed PLA enclosure holding the two cameras" loading="lazy"><figcaption>3D-printed PLA enclosure.</figcaption></figure>
+<figure><img src="img/detection.jpg" alt="Live detection of an orange, a banana and a bottle with their estimated distance" loading="lazy"><figcaption>Live detection with the estimated distance of each object.</figcaption></figure>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Results</h2>
+<p>Indoor tests used three objects, a bottle, an orange and a banana, each measured at 35, 45, 60 and 75 cm. The error is largest close to the cameras, almost zero near 60 cm and grows again at 75 cm. All three objects follow the same pattern, which points to the simplified calibration model and not to the detector. Full projective calibration is the first item on the roadmap.</p>
+<div class="cols" style="margin:28px 0">
+<figure><img src="img/real_vs_estimated.jpg" alt="Chart of ground-truth against estimated distance for the three objects" loading="lazy"><figcaption>Ground-truth and estimated distance.</figcaption></figure>
+<figure><img src="img/relative_error.jpg" alt="Chart of relative error by distance for the three objects" loading="lazy"><figcaption>Relative error by distance.</figcaption></figure>
+</div>
+<table>
+<tr><th>Object</th><th class="n">MAE (cm)</th><th class="n">MAPE (%)</th></tr>
+<tr><td>Bottle</td><td class="n">8.18</td><td class="n">17.6</td></tr>
+<tr><td>Orange</td><td class="n">7.98</td><td class="n">18.0</td></tr>
+<tr><td>Banana</td><td class="n">8.10</td><td class="n">19.0</td></tr>
+<tr class="total"><td>Global</td><td class="n">8.08</td><td class="n">18.2</td></tr>
+</table>
+</div></section>
+
+<section><div class="wrap cols">
+<div>
+<h2>Cost and price</h2>
+<p>The materials cost between 52 and 68 euros, depending on the supplier and the quantity bought. The price model uses 58 euros, the value for small batches, and adds the work needed to turn parts into a tested unit.</p>
+<p>The result is an industrial cost of 80 euros and a retail price of 120 euros, with a gross margin of 33%. That is about 63% below the Intel RealSense D435 (around 320&nbsp;€) and 76% below the Stereolabs ZED 2i (around 499&nbsp;€). The trade-off is lower accuracy, a shorter tested range and less environmental protection.</p>
+<p class="note">Prices consulted on 1 September 2026. The labour rate of 12 €/h is an assumption, not a supplier quotation.</p>
+</div>
+<table>
+<tr><th>Item</th><th class="n">€</th></tr>
+<tr><td>Materials, small-batch reference</td><td class="n">58.00</td></tr>
+<tr><td>Enclosure printing, about 8 h</td><td class="n">4.00</td></tr>
+<tr><td>Assembly and wiring, 1 h</td><td class="n">12.00</td></tr>
+<tr><td>Testing and calibration, 0.5 h</td><td class="n">6.00</td></tr>
+<tr class="total"><td>Industrial cost</td><td class="n">80.00</td></tr>
+<tr><td>Gross margin (33%)</td><td class="n">40.00</td></tr>
+<tr class="total"><td>Estimated retail price</td><td class="n">120.00</td></tr>
+</table>
+</div></section>
+
+<section id="files"><div class="wrap">
+<h2>Files</h2>
+<table class="files">
+<tr><th>File</th><th>What it is</th></tr>
+<tr><td><a href="VineEye_Final_Report_Gomes_2026.pdf">VineEye_Final_Report_Gomes_2026.pdf</a></td><td>Final report of the project, September 2026 (English, 1.1 MB).</td></tr>
+<tr><td><a href="code/vineeye.py">code/vineeye.py</a></td><td>Main program: reads both camera streams, runs the COCO and grape models, matches detections, calibrates and shows distances live.</td></tr>
+<tr><td><a href="code/train_grapes.py">code/train_grapes.py</a></td><td>Training of the grape model from YOLOv12-nano (50 epochs, 640 px).</td></tr>
+<tr><td><a href="model/vineeye_grapes.pt">model/vineeye_grapes.pt</a></td><td>Trained grape detection weights (5.5 MB).</td></tr>
+<tr><td><a href="cad/vineeye_enclosure.stl">cad/vineeye_enclosure.stl</a></td><td>Enclosure for 3D printing in PLA.</td></tr>
+</table>
+<p class="note" style="margin-top:20px">To run it: <code>pip install ultralytics opencv-python requests scipy numpy</code>, flash each ESP32-CAM with the WifiCam example of the <a href="https://github.com/yoursunny/esp32cam">esp32cam library</a> by Junxiao Shi, then set the two camera addresses and the path to the grape model at the top of <code>vineeye.py</code>. The grape model was trained on the <a href="https://universe.roboflow.com/khuyennguyen/grape-d8ibr/dataset/1">grape dataset by khuyennguyen on Roboflow Universe</a> (CC BY 4.0).</p>
+</div></section>
+
+<section><div class="wrap">
+<h2>Team and recognition</h2>
+<p>Guilherme Gomes, supervised by João Mendes, with scientific supervision by José Lima and Ana I. Pereira, at the Research Centre in Digitalization and Intelligent Robotics (CeDRI). Partner: AVIPE, represented by Miguel Cachão.</p>
+<p>Douro Interior Prize (Consulting and Mentoring) at the Mostra Nacional de Jovens Empreendedores 2026, Porto. Exhibited at the Feira Nacional de Agricultura, Santarém. Concept presented at IN2COP 2026, Bragança.</p>
+</div></section>
+
+<footer><div class="wrap">© 2026 Guilherme Iglesias Rocha Gomes, Bragança, Portugal · <a href="../">guilhermeiglesias.github.io</a></div></footer>
+</body>
+</html>
