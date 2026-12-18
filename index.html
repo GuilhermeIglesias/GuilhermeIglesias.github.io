@@ -305,6 +305,50 @@ dialog button{font:inherit;font-size:15px;border:1px solid var(--line);backgroun
   form{padding:22px}
   .pubs li{padding-left:44px}
 }
+/* lusolaw with image */
+.card.text-only .shot{aspect-ratio:16/9;background:#0B1626}
+.card.text-only .shot img{object-fit:cover;object-position:top left}
+.card.text-only .card-body{padding:28px 32px 32px}
+.card .result{font-size:24px;margin:4px 0 12px}
+
+/* hackathon */
+.mini{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin:-40px 0 64px}
+.mini .logo{background:#0B1626;display:grid;place-items:center;padding:40px;min-height:220px}
+.mini .logo{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;background:radial-gradient(420px 220px at 50% 0%,rgba(201,164,92,.25),transparent 70%),#0B1626}
+.wordmark{font-family:Georgia,"Times New Roman",serif;font-size:56px;letter-spacing:.01em;color:#2F6FD1;line-height:1}
+.wordmark i{font-style:normal;color:var(--gold)}
+.by{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#9FB4D1}
+.mini .card-body{padding:32px 36px}
+.mini h3{font-size:22px;font-weight:700;margin-bottom:8px}
+.mini p{color:var(--ink-2);font-size:16px}
+
+/* moments */
+.moments{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:220px;gap:16px}
+.moment{position:relative;margin:0;border-radius:var(--radius);overflow:hidden;background:var(--night)}
+.moment .shot{height:100%;background:var(--night)}
+.moment figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;background:linear-gradient(180deg,transparent,rgba(11,22,38,.88));color:#fff;font-size:14.5px;line-height:1.4;pointer-events:none}
+.moment figcaption b{display:block;font-stretch:var(--wide);font-size:16px;margin-bottom:2px}
+.moment figcaption a{pointer-events:auto;color:#fff;font-weight:600;display:inline-flex;gap:6px;margin-top:6px}
+.m-prize{grid-column:span 2;grid-row:span 2}
+.m-prize img{object-position:50% 40%}
+.m-stage{grid-column:span 4;grid-row:span 1}
+.m-fair{grid-column:span 2}
+.m-luso{grid-column:span 2}
+.m-team{grid-column:span 3;grid-row:span 1}
+.m-veta{grid-column:span 3;grid-row:span 1}
+.m-veta img{object-position:50% 40%}
+@media (max-width:900px){
+  .mini{grid-template-columns:1fr;margin-top:-24px}
+  .moments{grid-template-columns:1fr 1fr;grid-auto-rows:200px}
+  .m-prize{grid-column:span 1;grid-row:span 2}
+  .m-stage,.m-team,.m-veta{grid-column:span 2}
+  .m-fair,.m-luso{grid-column:span 1}
+}
+@media (max-width:640px){
+  .moments{grid-template-columns:1fr;grid-auto-rows:240px}
+  .m-prize{grid-row:span 2}
+  .m-prize,.m-stage,.m-fair,.m-luso,.m-team,.m-veta{grid-column:span 1}
+}
 </style>
 </head>
 <body>
@@ -315,6 +359,7 @@ dialog button{font:inherit;font-size:15px;border:1px solid var(--line);backgroun
     <ul>
       <li><a href="#now">Now</a></li>
       <li><a href="#work">Work</a></li>
+      <li><a href="#moments">Moments</a></li>
       <li><a href="#recognition">Recognition</a></li>
       <li><a href="#path">Experience</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -429,11 +474,13 @@ dialog button{font:inherit;font-size:15px;border:1px solid var(--line);backgroun
 
     <div class="duo">
       <article class="card text-only reveal">
+        <button class="shot" type="button" data-caption="LusoLaw Legal Network Agent, EY AI Challenge, Lisbon">
+          <img src="img/lusolaw%20interface%20(3).png" alt="LusoLaw dashboard with the legal network of Portuguese laws" loading="lazy">
+        </button>
         <div class="card-body">
           <div class="when">May 2026, Lisbon</div>
           <h3>LusoLaw, EY AI Challenge</h3>
           <p class="result">Finalist, top 5 of 21 teams</p>
-          <p class="big" aria-hidden="true">5<span>/21</span></p>
           <p>Legal assistant for Portuguese law, built in four hours.</p>
           <ul class="stack"><li>RAG</li><li>GraphRAG</li><li>Python</li></ul>
         </div>
@@ -450,6 +497,16 @@ dialog button{font:inherit;font-size:15px;border:1px solid var(--line);backgroun
         </div>
       </article>
     </div>
+
+    <article class="mini reveal">
+      <div class="logo" aria-hidden="true"><span class="wordmark">Fund<i>o</i>ra</span><span class="by">WISeKey Smart Funding · STG'26</span></div>
+      <div class="card-body">
+        <div class="when">December 2026, Brigantia EcoPark, Bragança</div>
+        <h3>Fundora, WISeKey Smart Funding hackathon</h3>
+        <p>Overnight hackathon at STG'26, the Technology and Management Week. With team W3teamWK I built Fundora, an AI proof of concept that matches a company and its project against several funding calls, checks each mandatory rule, shows the evidence behind every result and estimates the support, so the consultant can decide what to apply for.</p>
+        <ul class="stack"><li>Python</li><li>LLMs</li><li>JavaScript</li><li>Rule engine</li></ul>
+      </div>
+    </article>
 
     <div class="intl-head reveal"><h3>International projects</h3><p>Erasmus+ and STARS EU programmes</p></div>
     <div class="quad">
@@ -501,11 +558,56 @@ dialog button{font:inherit;font-size:15px;border:1px solid var(--line);backgroun
   </div>
 </section>
 
+<section class="sec" id="moments">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="num">04</span><h2>Moments</h2><p>Events, competitions and the people behind the projects.</p></div>
+    <div class="moments">
+      <figure class="moment m-prize reveal">
+        <button class="shot" type="button" data-caption="Receiving the Douro Interior Prize, Mostra Nacional de Jovens Empreendedores 2026, Porto">
+          <img src="img/mostra%20jovens%20emprendedores.jpeg" alt="Guilherme receiving the Douro Interior Prize on stage" loading="lazy">
+        </button>
+        <figcaption><b>Douro Interior Prize</b>Mostra Nacional de Jovens Empreendedores 2026, Porto</figcaption>
+      </figure>
+      <figure class="moment m-stage reveal">
+        <button class="shot" type="button" data-caption="VineEye on stage at the Feira Nacional de Agricultura, Santarém">
+          <img src="img/feira%20nacional%20ag%20santaraem%20apresentacao.jpeg" alt="VineEye presentation on stage at the Feira Nacional de Agricultura" loading="lazy">
+        </button>
+        <figcaption><b>VineEye on stage</b>Feira Nacional de Agricultura, Santarém<br><a href="https://www.instagram.com/p/DaS4fz7v2vi/" target="_blank" rel="noopener">Watch the video on Instagram →</a></figcaption>
+      </figure>
+      <figure class="moment m-fair reveal">
+        <button class="shot" type="button" data-caption="Group photo at the Feira Nacional de Agricultura, Santarém">
+          <img src="img/feira%20nacional%20da%20agricultura%20santarem.jpeg" alt="Group photo on stage at the Feira Nacional de Agricultura" loading="lazy">
+        </button>
+        <figcaption><b>Feira Nacional de Agricultura</b>Santarém, 2026</figcaption>
+      </figure>
+      <figure class="moment m-luso reveal">
+        <button class="shot" type="button" data-caption="LusoLaw team at work, EY AI Challenge, Lisbon">
+          <img src="img/lusolawteam%20(1).jpeg" alt="LusoLaw team working on laptops during the EY AI Challenge" loading="lazy">
+        </button>
+        <figcaption><b>Four hours to build</b>LusoLaw team, EY AI Challenge</figcaption>
+      </figure>
+      <figure class="moment m-team reveal">
+        <button class="shot" type="button" data-caption="Pitching LusoLaw at the EY AI Challenge final, Lisbon">
+          <img src="img/lusolawteam%20presentation.jpeg" alt="LusoLaw team pitching on stage" loading="lazy">
+        </button>
+        <figcaption><b>Final pitch</b>EY AI Challenge 2026, Lisbon, top 5 of 21 teams</figcaption>
+      </figure>
+      <figure class="moment m-veta reveal">
+        <button class="shot" type="button" data-caption="VETA team, STARS EU Entrepreneurship Challenge, IUT Besançon-Vesoul, France">
+          <img src="img/besancon%20veta%20team%20starseu.jpeg" alt="VETA team in front of the STARS EU banner in Besançon" loading="lazy">
+        </button>
+        <figcaption><b>VETA team</b>STARS EU Entrepreneurship Challenge, Besançon</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="recognition">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="num">04</span><h2>Recognition</h2></div>
+    <div class="sec-head reveal"><span class="num">05</span><h2>Recognition</h2></div>
     <ol class="events" reversed>
       <li class="top reveal"><time>2026</time><div><h3>Douro Interior Prize (Consulting and Mentoring)</h3><p>Mostra Nacional de Jovens Empreendedores, Porto</p></div></li>
+      <li class="reveal"><time>Dec 2026</time><div><h3>WISeKey Smart Funding hackathon</h3><p>STG'26, Bragança, Fundora</p></div></li>
       <li class="reveal"><time>Nov 2026</time><div><h3>IMFAHE Global Platform of Talent</h3><p>Selected by the Polytechnic University of Bragança</p></div></li>
       <li class="reveal"><time>2026</time><div><h3>Feira Nacional de Agricultura</h3><p>Santarém</p></div></li>
       <li class="reveal"><time>May 2026</time><div><h3>EY AI Challenge finalist</h3><p>Lisbon</p></div></li>
@@ -517,7 +619,7 @@ dialog button{font:inherit;font-size:15px;border:1px solid var(--line);backgroun
 
 <section class="sec" id="path">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="num">05</span><h2>Experience</h2></div>
+    <div class="sec-head reveal"><span class="num">06</span><h2>Experience</h2></div>
     <div class="legend"><span><i class="fill"></i>Education</span><span><i></i>Work and research</span></div>
     <ol class="tl">
       <li class="edu reveal"><time>Sep 2026<br>to present</time><div><h3>MSc in Mechanical Engineering</h3><div class="org">Polytechnic University of Bragança</div></div></li>
@@ -533,7 +635,7 @@ dialog button{font:inherit;font-size:15px;border:1px solid var(--line);backgroun
 
 <section class="sec" id="publications">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="num">06</span><h2>Publications</h2></div>
+    <div class="sec-head reveal"><span class="num">07</span><h2>Publications</h2></div>
     <ul class="pubs">
       <li class="reveal"><cite>Extended abstract on VineEye, low-cost stereo vision for vineyards</cite><b>Gomes, G. I. R.</b> et al. (2026). <em>IN2COP 2026</em>, Bragança.</li>
       <li class="reveal"><cite>Virtual Reality System for Inspection and Training in Wheel Loader</cite>Oliveira, T. R., <b>Gomes, G. I. R.</b>, et al. (2022). <em>SVR 2022</em>, 11–20.</li>
@@ -544,7 +646,7 @@ dialog button{font:inherit;font-size:15px;border:1px solid var(--line);backgroun
 
 <section class="sec" id="skills">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="num">07</span><h2>Skills</h2></div>
+    <div class="sec-head reveal"><span class="num">08</span><h2>Skills</h2></div>
     <div class="skills">
       <div class="reveal"><h3>Software</h3><p>Python, SQL, C#, Java, Git</p></div>
       <div class="reveal"><h3>AI and vision</h3><p>LLMs, RAG, YOLO, OpenCV</p></div>
@@ -556,7 +658,7 @@ dialog button{font:inherit;font-size:15px;border:1px solid var(--line);backgroun
 
 <section class="sec contact" id="contact">
   <div class="wrap">
-    <div class="sec-head"><span class="num">08</span><h2>Contact</h2></div>
+    <div class="sec-head"><span class="num">09</span><h2>Contact</h2></div>
     <div class="contact-grid">
       <div>
         <p class="lede">Open to software and data engineering roles and research collaborations.</p>
