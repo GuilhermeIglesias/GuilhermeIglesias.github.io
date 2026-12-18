@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>VineEye | Guilherme Gomes</title>
-<meta name="description" content="VineEye, a low-cost stereo vision sensor for vineyard robotics. Final report, source code, grape model and enclosure files.">
+<meta name="description" content="VineEye, a low-cost stereo vision sensor for vineyard robotics. Final report and grape detection model.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
@@ -65,7 +65,6 @@ footer{padding:40px 0;font-size:14px;color:var(--ink-3)}
 <p class="lead">A low-cost stereo vision sensor for vineyard robotics. Two ESP32-CAM cameras and two YOLOv12-nano models detect objects and grape clusters and measure their distance live, for about a third of the price of a commercial depth camera.</p>
 <div class="actions">
 <a class="btn btn-primary" href="VineEye_Final_Report_Gomes_2026.pdf">Final report (PDF)</a>
-<a class="btn btn-quiet" href="#files">Code, model and CAD</a>
 </div>
 <div class="stats">
 <div class="stat"><b>8.08 cm</b><span>mean absolute error, 35 to 75 cm</span></div>
@@ -133,17 +132,14 @@ footer{padding:40px 0;font-size:14px;color:var(--ink-3)}
 <table class="files">
 <tr><th>File</th><th>What it is</th></tr>
 <tr><td><a href="VineEye_Final_Report_Gomes_2026.pdf">VineEye_Final_Report_Gomes_2026.pdf</a></td><td>Final report of the project, September 2026 (English, 1.1 MB).</td></tr>
-<tr><td><a href="code/vineeye.py">code/vineeye.py</a></td><td>Main program: reads both camera streams, runs the COCO and grape models, matches detections, calibrates and shows distances live.</td></tr>
-<tr><td><a href="code/train_grapes.py">code/train_grapes.py</a></td><td>Training of the grape model from YOLOv12-nano (50 epochs, 640 px).</td></tr>
 <tr><td><a href="model/vineeye_grapes.pt">model/vineeye_grapes.pt</a></td><td>Trained grape detection weights (5.5 MB).</td></tr>
-<tr><td><a href="cad/vineeye_enclosure.stl">cad/vineeye_enclosure.stl</a></td><td>Enclosure for 3D printing in PLA.</td></tr>
 </table>
-<p class="note" style="margin-top:20px">To run it: <code>pip install ultralytics opencv-python requests scipy numpy</code>, flash each ESP32-CAM with the WifiCam example of the <a href="https://github.com/yoursunny/esp32cam">esp32cam library</a> by Junxiao Shi, then set the two camera addresses and the path to the grape model at the top of <code>vineeye.py</code>. The grape model was trained on the <a href="https://universe.roboflow.com/khuyennguyen/grape-d8ibr/dataset/1">grape dataset by khuyennguyen on Roboflow Universe</a> (CC BY 4.0).</p>
+<p class="note" style="margin-top:20px">The grape model was trained on the <a href="https://universe.roboflow.com/khuyennguyen/grape-d8ibr/dataset/1">grape dataset by khuyennguyen on Roboflow Universe</a> (CC BY 4.0).</p>
 </div></section>
 
 <section><div class="wrap">
 <h2>Team and recognition</h2>
-<p>Guilherme Gomes, supervised by João Mendes, with scientific supervision by José Lima and Ana I. Pereira, at the Research Centre in Digitalization and Intelligent Robotics (CeDRI). Partner: AVIPE, represented by Miguel Cachão.</p>
+<p>Guilherme Gomes, supervised by João Mendes, with scientific supervision by Ana I. Pereira, at the Research Centre in Digitalization and Intelligent Robotics (CeDRI). Partner: AVIPE, represented by Miguel Cachão.</p>
 <p>Douro Interior Prize (Consulting and Mentoring) at the Mostra Nacional de Jovens Empreendedores 2026, Porto. Exhibited at the Feira Nacional de Agricultura, Santarém. Concept presented at IN2COP 2026, Bragança.</p>
 </div></section>
 
