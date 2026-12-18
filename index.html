@@ -89,7 +89,7 @@ p{margin:0 0 1em}
 
 .portrait{margin:0 0 -1px;position:relative}
 .portrait .frame{position:relative;border-radius:18px 18px 0 0;overflow:hidden;aspect-ratio:4/5;background:var(--night-2);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
-.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .portrait .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(11,22,38,.85));pointer-events:none}
 .portrait figcaption{position:absolute;left:22px;right:22px;bottom:20px;z-index:2}
 .portrait figcaption b{display:block;font-stretch:var(--wide);font-size:18px}
@@ -337,7 +337,13 @@ dialog button{font:inherit;font-size:15px;border:1px solid var(--line);backgroun
 .m-team{grid-column:span 3;grid-row:span 1}
 .m-veta{grid-column:span 3;grid-row:span 1}
 .m-veta img{object-position:50% 40%}
+.m-fair{grid-column:span 4}
+.m-team{grid-column:span 2}
+.m-veta{grid-column:span 6}
+.m-veta img{object-position:50% 45%}
 @media (max-width:900px){
+  .m-fair,.m-veta{grid-column:span 2}
+  .m-team{grid-column:span 1}
   .mini{grid-template-columns:1fr;margin-top:-24px}
   .moments{grid-template-columns:1fr 1fr;grid-auto-rows:200px}
   .m-prize{grid-column:span 1;grid-row:span 2}
@@ -389,7 +395,7 @@ dialog button{font:inherit;font-size:15px;border:1px solid var(--line);backgroun
     </div>
     <figure class="portrait">
       <div class="frame">
-        <img src="img/portrait.jpg" alt="Portrait of Guilherme Gomes" width="720" height="900">
+        <img src="https://avatars.githubusercontent.com/u/112135214?v=4&s=900" alt="Portrait of Guilherme Gomes">
       </div>
       <figcaption><b>Bragança, Portugal</b><span>Research Fellow, CeDRI</span></figcaption>
     </figure>
@@ -454,8 +460,8 @@ dialog button{font:inherit;font-size:15px;border:1px solid var(--line);backgroun
     <div class="sec-head reveal"><span class="num">03</span><h2>Work</h2><p>Research, competitions and international projects.</p></div>
 
     <article class="feature reveal">
-      <button class="shot" type="button" data-caption="VineEye poster at IN2COP 2026, Bragança">
-        <img src="img/vineeye_poster.jpg" alt="Guilherme next to the VineEye poster at IN2COP 2026" loading="lazy">
+      <button class="shot" type="button" data-caption="VineEye grape detection with the trained YOLOv12n model, in a vineyard">
+        <img src="img/vineeye_grapes.jpg" alt="Grape clusters in a vineyard, each one detected and outlined by VineEye" loading="lazy">
       </button>
       <div class="feature-body">
         <span class="tag">Final-year project, 2025 to 2026</span>
@@ -568,17 +574,11 @@ dialog button{font:inherit;font-size:15px;border:1px solid var(--line);backgroun
         </button>
         <figcaption><b>Douro Interior Prize</b>Mostra Nacional de Jovens Empreendedores 2026, Porto</figcaption>
       </figure>
-      <figure class="moment m-stage reveal">
-        <button class="shot" type="button" data-caption="VineEye on stage at the Feira Nacional de Agricultura, Santarém">
-          <img src="img/feira%20nacional%20ag%20santaraem%20apresentacao.jpeg" alt="VineEye presentation on stage at the Feira Nacional de Agricultura" loading="lazy">
-        </button>
-        <figcaption><b>VineEye on stage</b>Feira Nacional de Agricultura, Santarém<br><a href="https://www.instagram.com/p/DaS4fz7v2vi/" target="_blank" rel="noopener">Watch the video on Instagram →</a></figcaption>
-      </figure>
       <figure class="moment m-fair reveal">
         <button class="shot" type="button" data-caption="Group photo at the Feira Nacional de Agricultura, Santarém">
           <img src="img/feira%20nacional%20da%20agricultura%20santarem.jpeg" alt="Group photo on stage at the Feira Nacional de Agricultura" loading="lazy">
         </button>
-        <figcaption><b>Feira Nacional de Agricultura</b>Santarém, 2026</figcaption>
+        <figcaption><b>Feira Nacional de Agricultura</b>Santarém, 2026<br><a href="https://www.instagram.com/p/DaS4fz7v2vi/" target="_blank" rel="noopener">Watch the video on Instagram →</a></figcaption>
       </figure>
       <figure class="moment m-luso reveal">
         <button class="shot" type="button" data-caption="LusoLaw team at work, EY AI Challenge, Lisbon">
